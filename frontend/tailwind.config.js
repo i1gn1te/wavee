@@ -7,10 +7,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        'wavee-primary': '#3B82F6',
-        'wavee-secondary': '#8B5CF6',
-        'wavee-accent': '#06B6D4',
-      }
+        primary: {
+          300: '#a5b4fc',
+          400: '#818cf8',
+          500: '#6366f1',
+          600: '#4f46e5',
+        },
+        'spotify-green': '#1DB954',
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+      },
     },
   },
   plugins: [],
