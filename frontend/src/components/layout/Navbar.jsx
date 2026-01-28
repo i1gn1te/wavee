@@ -1,10 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
-
-function Navbar({ user, onLogout }) {
+function Navbar({ user, onLogoutClick }) {
   const location = useLocation();
-  
   const isActive = (path) => location.pathname === path;
-  
   return (
     <nav className="sticky top-0 z-50 bg-gray-900/80 backdrop-blur-lg border-b border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -26,6 +23,16 @@ function Navbar({ user, onLogout }) {
               }`}
             >
               📊 Dashboard
+            </Link>
+            <Link 
+              to="/search" 
+              className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                isActive('/search') 
+                ? 'bg-green-100 text-green-600' 
+                : 'text-gray-600 hover:bg-gray-100'
+              }`}
+            >
+            🔍 Search
             </Link>
             <Link 
               to="/discover" 
@@ -54,10 +61,10 @@ function Navbar({ user, onLogout }) {
               <span className="text-sm hidden sm:inline">{user.display_name}</span>
             </div>
             <button 
-              onClick={onLogout}
+              onClick={onLogoutClick}
               className="text-gray-400 hover:text-white transition"
             >
-              🚪
+              <img id="logout" src="/logoutIcon1.png" alt="Logout" style={{ width: '28px', height: '28px' }}/>
             </button>
           </div>
         </div>

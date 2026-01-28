@@ -5,7 +5,6 @@ const fs = require('fs');
 const DB_PATH = path.join(__dirname, 'wavee.db');
 const SCHEMA_PATH = path.join(__dirname, 'schema.sql');
 
-// Inicjalizacja bazy danych
 function initDatabase() {
   const db = new Database(DB_PATH);
   
@@ -27,7 +26,6 @@ function getDatabase() {
   return dbInstance;
 }
 
-// ========== USER QUERIES ==========
 const userQueries = {
   
   findByUsername: (username) => {
@@ -68,7 +66,6 @@ const userQueries = {
   }
 };
 
-// ========== REVIEW QUERIES ==========
 const reviewQueries = {
   
   getUserReviews: (userId) => {

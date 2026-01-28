@@ -1,7 +1,6 @@
 import axios from 'axios';
 
-// Używamy względnej ścieżki - Vite proxy przekieruje do localhost:3000
-const API_BASE_URL = '/api';
+const API_BASE_URL = 'http://localhost:3000/api';
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
@@ -14,18 +13,12 @@ export const api = axios.create({
 // ========== AUTH ==========
 export const register = async (username, email, password) => {
   const response = await api.post('/auth/register', { username, email, password });
-  if (!response.data.success) {
-    throw new Error(response.data.error || 'Rejestracja nie powiodła się');
-  }
-  return response.data.user;
+  return response.data;
 };
 
 export const login = async (username, password) => {
   const response = await api.post('/auth/login', { username, password });
-  if (!response.data.success) {
-    throw new Error(response.data.error || 'Logowanie nie powiodło się');
-  }
-  return response.data.user;
+  return response.data;
 };
 
 export const logout = async () => {
@@ -35,10 +28,7 @@ export const logout = async () => {
 
 export const getCurrentUser = async () => {
   const response = await api.get('/auth/me');
-  if (!response.data.success) {
-    throw new Error(response.data.error || 'Nie zalogowany');
-  }
-  return response.data.user;
+  return response.data;
 };
 
 // ========== TRACKS ==========
@@ -53,7 +43,7 @@ export const getTrack = async (id) => {
 };
 
 export const searchTracks = async (query) => {
-  const response = await api.get(`/tracks/search?q=${query}`);
+  const response = await api.get(`/tracks/search?q=${encodeURIComponent(query)}`);
   return response.data;
 };
 

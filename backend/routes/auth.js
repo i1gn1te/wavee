@@ -3,14 +3,10 @@ const router = express.Router();
 const bcrypt = require('bcryptjs');
 const { userQueries } = require('../database/db');
 
-// ===========================================
-// REJESTRACJA
-// ===========================================
 router.post('/register', async (req, res) => {
   try {
     const { username, email, password } = req.body;
     
-    // Walidacja pól
     if (!username || !email || !password) {
       return res.status(400).json({ 
         success: false,
@@ -18,7 +14,6 @@ router.post('/register', async (req, res) => {
       });
     }
     
-    // Walidacja długości
     if (username.length < 3) {
       return res.status(400).json({ 
         success: false,
@@ -32,8 +27,7 @@ router.post('/register', async (req, res) => {
         error: 'Hasło musi mieć minimum 4 znaki' 
       });
     }
-    
-    // Walidacja email
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return res.status(400).json({ 
@@ -42,7 +36,6 @@ router.post('/register', async (req, res) => {
       });
     }
     
-    // Sprawdź czy username istnieje
     const existingUsername = userQueries.findByUsername(username);
     if (existingUsername) {
       return res.status(400).json({ 
@@ -51,7 +44,6 @@ router.post('/register', async (req, res) => {
       });
     }
     
-    // Sprawdź czy email istnieje
     const existingEmail = userQueries.findByEmail(email);
     if (existingEmail) {
       return res.status(400).json({ 
@@ -60,10 +52,9 @@ router.post('/register', async (req, res) => {
       });
     }
     
-    // Hashuj hasło
+
     const hashedPassword = await bcrypt.hash(password, 10);
     
-    // Utwórz użytkownika
     const userId = userQueries.create({
       username,
       email,
@@ -74,7 +65,6 @@ router.post('/register', async (req, res) => {
     
     const user = userQueries.findById(userId);
     
-    // Zapisz sesję
     req.session.userId = user.id;
     req.session.save((err) => {
       if (err) {
@@ -102,14 +92,10 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// ===========================================
-// LOGOWANIE
-// ===========================================
 router.post('/login', async (req, res) => {
   try {
     const { username, password } = req.body;
     
-    // Walidacja
     if (!username || !password) {
       return res.status(400).json({ 
         success: false,
@@ -117,7 +103,6 @@ router.post('/login', async (req, res) => {
       });
     }
     
-    // Znajdź użytkownika
     const user = userQueries.findByUsername(username);
     
     if (!user) {
@@ -127,17 +112,16 @@ router.post('/login', async (req, res) => {
       });
     }
     
-    // Sprawdź hasło (obsługa zarówno hasha bcrypt jak i plain text dla starych kont)
     let isValidPassword = false;
     
     if (user.password.startsWith('$2')) {
-      // Hasło jest zahashowane bcrypt
+
       isValidPassword = await bcrypt.compare(password, user.password);
     } else {
-      // Stare hasło plain text - porównaj i zaktualizuj do hash
+
       isValidPassword = (user.password === password);
       if (isValidPassword) {
-        // Zaktualizuj hasło do hash
+
         const hashedPassword = await bcrypt.hash(password, 10);
         userQueries.updatePassword(user.id, hashedPassword);
       }
@@ -149,8 +133,7 @@ router.post('/login', async (req, res) => {
         error: 'Nieprawidłowa nazwa użytkownika lub hasło' 
       });
     }
-    
-    // Zapisz sesję
+
     req.session.userId = user.id;
     req.session.save((err) => {
       if (err) {
@@ -178,9 +161,6 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// ===========================================
-// WYLOGOWANIE
-// ===========================================
 router.post('/logout', (req, res) => {
   req.session.destroy((err) => {
     if (err) {
@@ -197,9 +177,6 @@ router.post('/logout', (req, res) => {
   });
 });
 
-// ===========================================
-// AKTUALNY UŻYTKOWNIK
-// ===========================================
 router.get('/me', (req, res) => {
   if (!req.session || !req.session.userId) {
     return res.status(401).json({ 

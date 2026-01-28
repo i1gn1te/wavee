@@ -203,10 +203,13 @@ const mockTracks = [
       valence: 0.25,
       key: "A minor"
     }
+  },
+  {
+    id: "track_13",
+    
   }
 ];
 
-// Funkcje do pobierania danych
 function getAllTracks() {
   return mockTracks;
 }
@@ -234,7 +237,6 @@ function getTracksByGenre(genre) {
 function getRandomTrack(preferences = {}) {
   let filtered = [...mockTracks];
   
-  // Filtruj po energii
   if (preferences.energy === 'low') {
     filtered = filtered.filter(t => t.audio_features.energy < 0.4);
   } else if (preferences.energy === 'medium') {
@@ -243,7 +245,6 @@ function getRandomTrack(preferences = {}) {
     filtered = filtered.filter(t => t.audio_features.energy >= 0.7);
   }
   
-  // Filtruj po tempie
   if (preferences.tempo === 'slow') {
     filtered = filtered.filter(t => t.audio_features.tempo < 90);
   } else if (preferences.tempo === 'medium') {
@@ -252,7 +253,6 @@ function getRandomTrack(preferences = {}) {
     filtered = filtered.filter(t => t.audio_features.tempo >= 120);
   }
   
-  // Filtruj po nastroju
   if (preferences.mood === 'sad') {
     filtered = filtered.filter(t => t.audio_features.valence < 0.4);
   } else if (preferences.mood === 'neutral') {
@@ -261,19 +261,16 @@ function getRandomTrack(preferences = {}) {
     filtered = filtered.filter(t => t.audio_features.valence >= 0.7);
   }
   
-  // Filtruj po gatunku
   if (preferences.genre) {
     filtered = filtered.filter(t => 
       t.genres.some(g => g.toLowerCase().includes(preferences.genre.toLowerCase()))
     );
   }
   
-  // Jeśli nic nie pasuje, zwróć losowy z wszystkich
   if (filtered.length === 0) {
     filtered = mockTracks;
   }
   
-  // Losuj jeden
   const randomIndex = Math.floor(Math.random() * filtered.length);
   return filtered[randomIndex];
 }

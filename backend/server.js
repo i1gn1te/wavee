@@ -7,17 +7,14 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Inicjalizuj bazę od razu po starcie
 const db = getDatabase();
 
-// Middleware
 app.use(cors({
   origin: 'http://localhost:5173',
   credentials: true
 }));
 app.use(express.json());
 
-// Session
 app.use(session({
   secret: process.env.SESSION_SECRET || 'wavee-secret-key',
   resave: false,
@@ -45,7 +42,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/tracks', tracksRoutes);
 app.use('/api/reviews', reviewsRoutes);
 
-// Start server
 app.listen(PORT, () => {
   console.log(`Wavee backend running on http://localhost:${PORT}`);
 });
