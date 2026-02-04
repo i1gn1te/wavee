@@ -48,23 +48,29 @@ router.get('/track/:trackId', (req, res) => {
 router.post('/', requireAuth, (req, res) => {
   const { track_id, rating, comment } = req.body;
   
+  console.log('Create review request:', { track_id, rating, comment, userId: req.session.userId });
+  
   if (!track_id || !rating) {
+    console.log('Missing track_id or rating');
     return res.status(400).json({ error: 'Track ID and rating are required' });
   }
   
   if (rating < 1 || rating > 5) {
+    console.log('Invalid rating:', rating);
     return res.status(400).json({ error: 'Rating must be between 1 and 5' });
   }
   
   // Sprawdź czy utwór istnieje
   const track = getTrackById(track_id);
   if (!track) {
+    console.log('Track not found:', track_id);
     return res.status(404).json({ error: 'Track not found' });
   }
   
   // Sprawdź czy już istnieje recenzja
   const existing = reviewQueries.findUserReviewForTrack(req.session.userId, track_id);
   if (existing) {
+    console.log('Review already exists:', existing);
     return res.status(400).json({ error: 'You already reviewed this track' });
   }
   
@@ -76,6 +82,7 @@ router.post('/', requireAuth, (req, res) => {
       comment
     });
     
+    console.log('Review created successfully:', reviewId);
     res.status(201).json({
       message: 'Review created',
       review_id: reviewId

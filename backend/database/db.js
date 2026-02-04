@@ -63,6 +63,39 @@ const userQueries = {
     const db = getDatabase();
     const stmt = db.prepare('UPDATE users SET password = ? WHERE id = ?');
     return stmt.run(hashedPassword, userId);
+  },
+
+  updateProfile: (userId, data) => {
+    const db = getDatabase();
+    const updates = [];
+    const values = [];
+    
+    if (data.display_name !== undefined) {
+      updates.push('display_name = ?');
+      values.push(data.display_name);
+    }
+    if (data.email !== undefined) {
+      updates.push('email = ?');
+      values.push(data.email);
+    }
+    
+    if (updates.length === 0) return;
+    
+    values.push(userId);
+    const stmt = db.prepare(`UPDATE users SET ${updates.join(', ')} WHERE id = ?`);
+    return stmt.run(...values);
+  },
+
+  deleteUser: (userId) => {
+    const db = getDatabase();
+    const stmt = db.prepare('DELETE FROM users WHERE id = ?');
+    return stmt.run(userId);
+  },
+
+  deleteUserReviews: (userId) => {
+    const db = getDatabase();
+    const stmt = db.prepare('DELETE FROM track_reviews WHERE user_id = ?');
+    return stmt.run(userId);
   }
 };
 

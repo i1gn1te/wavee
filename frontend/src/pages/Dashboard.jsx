@@ -25,15 +25,15 @@ function Dashboard({ user }) {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold text-white">
-                Cześć, {user.display_name}! 👋
+                Hi, {user.display_name}! 👋
               </h1>
-              <p className="text-gray-400 mt-1">Oto Twój muzyczny przegląd</p>
+              <p className="text-gray-400 mt-1">This is your music review</p>
             </div>
             <Link
               to="/discover"
               className="px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition"
             >
-              Odkryj nowe utwory
+              Discover new tracks
             </Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -44,7 +44,7 @@ function Dashboard({ user }) {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-white">{stats.total_reviews}</p>
-                  <p className="text-sm text-gray-400">Recenzji</p>
+                  <p className="text-sm text-gray-400">Reviews</p>
                 </div>
               </div>
             </div>
@@ -55,7 +55,7 @@ function Dashboard({ user }) {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-white">{stats.average_rating?.toFixed(1) || '-'}</p>
-                  <p className="text-sm text-gray-400">Śr. ocena</p>
+                  <p className="text-sm text-gray-400">Avg. Rating</p>
                 </div>
               </div>
             </div>
@@ -66,7 +66,7 @@ function Dashboard({ user }) {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-white">12</p>
-                  <p className="text-sm text-gray-400">Utworów</p>
+                  <p className="text-sm text-gray-400">Tracks</p>
                 </div>
               </div>
             </div>
@@ -77,7 +77,7 @@ function Dashboard({ user }) {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-white">5</p>
-                  <p className="text-sm text-gray-400">Artystów</p>
+                  <p className="text-sm text-gray-400">Artists</p>
                 </div>
               </div>
             </div>
@@ -119,31 +119,31 @@ function Dashboard({ user }) {
           </div>
           </section>
           <section className="bg-gray-900/30 rounded-xl p-6 border border-gray-800">
-            <h2 className="text-xl font-semibold text-white mb-4">Jak korzystać z Wavee?</h2>
+            <h2 className="text-xl font-semibold text-white mb-4">How to Use Wavee?</h2>
             <div className="space-y-4">
               <div className="flex items-center gap-4">
                 <div className="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-bold">
                   1
                 </div>
-                <p className="text-gray-300">Przejdź do <span className="text-primary-400"><a href="/discover">Discover</a></span> aby znaleźć nowe utwory</p>
+                <p className="text-gray-300">Go to <span className="text-primary-400"><a href="/discover">Discover</a></span> to find new tracks</p>
               </div>
               <div className="flex items-center gap-4">
                 <div className="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-bold">
                   2
                 </div>
-                <p className="text-gray-300">Ustaw preferencje (energia, tempo, nastrój)</p>
+                <p className="text-gray-300">Set your preferences (energy, tempo, mood)</p>
               </div>
               <div className="flex items-center gap-4">
                 <div className="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-bold">
                   3
                 </div>
-                <p className="text-gray-300">Oceń utwory od 1-5 gwiazdek</p>
+                <p className="text-gray-300">Rate tracks from 1-5 stars</p>
               </div>
               <div className="flex items-center gap-4">
                 <div className="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-bold">
                   4
                 </div>
-                <p className="text-gray-300">Przeglądaj swoje recenzje w sekcji <span className="text-primary-400"><a href="/reviews">Recenzje</a></span></p>
+                <p className="text-gray-300">Browse your reviews in the <span className="text-primary-400"><a href="/reviews">Reviews</a></span> section</p>
               </div>
             </div>
           </section>

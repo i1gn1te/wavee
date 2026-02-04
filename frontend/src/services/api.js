@@ -83,3 +83,19 @@ export const deleteReview = async (reviewId) => {
   const response = await api.delete(`/reviews/${reviewId}`);
   return response.data;
 };
+
+// ========== PROFILE ==========
+export const updateProfile = async (data) => {
+  const response = await api.put('/auth/profile', data);
+  return response.data;
+};
+
+export const changePassword = async (currentPassword, newPassword) => {
+  const response = await api.put('/auth/password', { current_password: currentPassword, new_password: newPassword });
+  return response.data;
+};
+
+export const deleteAccount = async (password) => {
+  const response = await api.delete('/auth/account', { data: { password } });
+  return response.data;
+};

@@ -22,7 +22,7 @@ function MyReviews() {
   };
 
   const handleDelete = async (reviewId) => {
-    if (!window.confirm('Czy na pewno chcesz usunąć tę recenzję?')) return;
+    if (!window.confirm('Are you sure you want to delete this review?')) return;
     
     try {
       await deleteReview(reviewId);
@@ -50,23 +50,23 @@ function MyReviews() {
           
           {/* Header */}
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">Twoje recenzje</h1>
+            <h1 className="text-3xl font-bold text-white mb-2">Your Reviews</h1>
             <p className="text-gray-400">
-              {reviews.length > 0
-                ? `Masz ${reviews.length} ${reviews.length === 1 ? 'recenzję' : reviews.length < 5 ? 'recenzje' : 'recenzji'}`
-                : 'Nie masz jeszcze żadnych recenzji'}
+              {reviews.length > 0 
+                ? `You have ${reviews.length} review${reviews.length !== 1 ? 's' : ''}`
+                : 'You have no reviews yet'}
             </p>
           </div>
           
           {reviews.length === 0 ? (
             <div className="text-center py-12 bg-gray-900 rounded-xl">
               <span className="text-6xl mb-4 block">📝</span>
-              <p className="text-gray-400 mb-4">Zacznij recenzować muzykę!</p>
+              <p className="text-gray-400 mb-4">Start reviewing music!</p>
               <Link
                 to="/discover"
                 className="inline-block px-6 py-3 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition"
               >
-                Szukaj utworów
+                Search for tracks
               </Link>
             </div>
           ) : (
@@ -97,7 +97,7 @@ function MyReviews() {
                         <p className="text-gray-400 text-sm mb-2">{review.track.artist}</p>
                       </>
                     ) : (
-                      <h3 className="text-lg font-semibold text-gray-500">Nieznany utwór</h3>
+                      <h3 className="text-lg font-semibold text-gray-500">Unknown Track</h3>
                     )}
                     
                     {/* Rating */}
@@ -121,7 +121,7 @@ function MyReviews() {
 
                     {/* Date */}
                     <p className="text-gray-500 text-xs mt-2">
-                      {new Date(review.created_at).toLocaleDateString('pl-PL', {
+                      {new Date(review.created_at).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'long',
                         day: 'numeric'
@@ -134,7 +134,7 @@ function MyReviews() {
                     <button
                       onClick={() => handleDelete(review.id)}
                       className="p-2 text-gray-400 hover:text-red-500 transition"
-                      title="Usuń recenzję"
+                      title="Delete review"
                     >
                       🗑️
                     </button>

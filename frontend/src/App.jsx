@@ -9,6 +9,8 @@ import MyReviews from './pages/MyReviews';
 import Search from './pages/Search';
 import TrackDetail from './pages/TrackDetail';
 import AllTracks from './pages/AllTracks';
+import PlaylistGenerator from './pages/PlaylistGenerator';
+import Profile from './pages/Profile';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -91,9 +93,17 @@ function App() {
           path="/reviews" 
           element={user ? <MyReviews /> : <Navigate to="/" />} 
         />
+        <Route 
+          path="/playlists" 
+          element={user ? <PlaylistGenerator /> : <Navigate to="/" />} 
+        />
+        <Route 
+          path="/profile" 
+          element={user ? <Profile user={user} onUserUpdate={setUser} onLogout={handleLogout} /> : <Navigate to="/" />} 
+        />
       </Routes>
 
-      {/* Modal potwierdzenia wylogowania - globalny */}
+      {/* Logout confirmation modal - global */}
       {showLogoutConfirm && (
         <div 
           className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[1000]"
@@ -112,20 +122,20 @@ function App() {
               <div className="w-12 h-12 mx-auto mb-4 bg-red-500/20 rounded-full flex items-center justify-center">
                 <span className="text-red-400 text-2xl">🚪</span>
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Wylogowanie</h3>
-              <p className="text-gray-300 mb-6">Czy na pewno chcesz się wylogować?</p>
+              <h3 className="text-lg font-semibold text-white mb-2">Logout</h3>
+              <p className="text-gray-300 mb-6">Are you sure you want to logout?</p>
               <div className="flex gap-3 justify-center">
                 <button
                   onClick={closeLogoutModal}
                   className="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition"
                 >
-                  Anuluj
+                  Cancel
                 </button>
                 <button
                   onClick={confirmLogout}
                   className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition"
                 >
-                  Wyloguj
+                  Logout
                 </button>
               </div>
             </div>

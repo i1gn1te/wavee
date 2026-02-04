@@ -24,13 +24,13 @@ function Home({ onLogin }) {
       await new Promise(resolve => setTimeout(resolve, 100));
       onLogin();
     } catch (err) {
-      // Obsługa różnych typów błędów
+      // Handle different types of errors
       if (err.response?.data?.error) {
         setError(err.response.data.error);
       } else if (err.message) {
         setError(err.message);
       } else {
-        setError('Wystąpił nieoczekiwany błąd. Spróbuj ponownie.');
+        setError('An unexpected error occurred. Please try again.');
       }
     } finally {
       setLoading(false);
@@ -56,11 +56,11 @@ function Home({ onLogin }) {
               <span className="text-4xl">🎵</span>
             </div>
             <h1 className="text-5xl font-bold text-white mb-6">
-              Odkryj swoją <span className="text-primary-400">muzyczną tożsamość</span>
+              Discover your <span className="text-primary-400">musical identity</span>
             </h1>
             <p className="text-xl text-gray-400 mb-8">
-              Wavee to Twój personalny przewodnik po świecie muzyki. 
-              Recenzuj utwory, odkrywaj nowe brzmienia i twórz playlisty dopasowane do Twojego gustu.
+              Wavee is your personal guide to the world of music. 
+              Review tracks, discover new sounds, and create playlists tailored to your taste.
             </p>
           </div>
         </section>
@@ -71,9 +71,9 @@ function Home({ onLogin }) {
             <div className="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center mb-4">
               <span className="text-2xl">⭐</span>
             </div>
-            <h3 className="text-lg font-semibold text-white mb-2">Recenzuj muzykę</h3>
+            <h3 className="text-lg font-semibold text-white mb-2">Review Music</h3>
             <p className="text-gray-400 text-sm">
-              Oceniaj utwory i dziel się swoimi opiniami jak na Letterboxd - ale dla muzyki!
+              Rate tracks and share your opinions like Letterboxd - but for music!
             </p>
           </div>
 
@@ -81,9 +81,9 @@ function Home({ onLogin }) {
             <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4">
               <span className="text-2xl">✨</span>
             </div>
-            <h3 className="text-lg font-semibold text-white mb-2">Personalne rekomendacje</h3>
+            <h3 className="text-lg font-semibold text-white mb-2">Personal Recommendations</h3>
             <p className="text-gray-400 text-sm">
-              Odkrywaj nowe utwory na podstawie Twojego gustu i wysoko ocenionych piosenek.
+              Discover new tracks based on your taste and highly rated songs.
             </p>
           </div>
 
@@ -91,9 +91,9 @@ function Home({ onLogin }) {
             <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center mb-4">
               <span className="text-2xl">📈</span>
             </div>
-            <h3 className="text-lg font-semibold text-white mb-2">Analiza utworów</h3>
+            <h3 className="text-lg font-semibold text-white mb-2">Track Analysis</h3>
             <p className="text-gray-400 text-sm">
-              Poznaj tempo, tonację, energię i inne cechy każdego utworu.
+              Learn the tempo, key, energy and other features of each track.
             </p>
           </div>
 
@@ -101,9 +101,9 @@ function Home({ onLogin }) {
             <div className="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center mb-4">
               <span className="text-2xl">🎶</span>
             </div>
-            <h3 className="text-lg font-semibold text-white mb-2">Twórz playlisty</h3>
+            <h3 className="text-lg font-semibold text-white mb-2">Create Playlists</h3>
             <p className="text-gray-400 text-sm">
-              Buduj playlisty na podstawie swoich recenzji i preferencji.
+              Build playlists based on your reviews and preferences.
             </p>
           </div>
         </section>
@@ -122,7 +122,7 @@ function Home({ onLogin }) {
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
-                Logowanie
+                Login
               </button>
               <button
                 onClick={() => switchMode(false)}
@@ -132,7 +132,7 @@ function Home({ onLogin }) {
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
-                Rejestracja
+                Register
               </button>
             </div>
 
@@ -146,13 +146,13 @@ function Home({ onLogin }) {
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-400 mb-2">Nazwa użytkownika</label>
+                <label className="block text-sm text-gray-400 mb-2">Username</label>
                 <input
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary-500 transition"
-                  placeholder="Wpisz nazwę użytkownika"
+                  placeholder="Enter username"
                   required
                 />
               </div>
@@ -165,20 +165,20 @@ function Home({ onLogin }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary-500 transition"
-                    placeholder="Wpisz email"
+                    placeholder="Enter email"
                     required
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-sm text-gray-400 mb-2">Hasło</label>
+                <label className="block text-sm text-gray-400 mb-2">Password</label>
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary-500 transition"
-                  placeholder="Wpisz hasło"
+                  placeholder="Enter password"
                   required
                 />
               </div>
@@ -194,50 +194,50 @@ function Home({ onLogin }) {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
                     </svg>
-                    Proszę czekać...
+                    Please wait...
                   </>
                 ) : (
-                  isLogin ? '🚀 Zaloguj się' : '✨ Utwórz konto'
+                  isLogin ? '🚀 Sign In' : '✨ Create Account'
                 )}
               </button>
             </form>
 
             {/* Demo hint */}
             <p className="text-center text-gray-500 text-sm mt-6">
-              🎵 Demo Mode - Utwórz dowolne konto, aby zacząć!
+              🎵 Demo Mode - Create any account to get started!
             </p>
           </div>
         </section>
 
         {/* How it works */}
         <section className="bg-gray-900/30 rounded-2xl p-8 md:p-12 mt-16">
-          <h2 className="text-3xl font-bold text-white text-center mb-12">Jak to działa?</h2>
+          <h2 className="text-3xl font-bold text-white text-center mb-12">How It Works?</h2>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="w-12 h-12 bg-primary-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">
                 1
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Utwórz konto</h3>
+              <h3 className="text-lg font-semibold text-white mb-2">Create Account</h3>
               <p className="text-gray-400 text-sm">
-                Zarejestruj się, aby uzyskać dostęp do biblioteki muzycznej.
+                Sign up to access the music library.
               </p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-primary-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">
                 2
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Odkrywaj i recenzuj</h3>
+              <h3 className="text-lg font-semibold text-white mb-2">Discover and Review</h3>
               <p className="text-gray-400 text-sm">
-                Oceniaj swoje ulubione utwory i przeglądaj szczegółową analizę każdej piosenki.
+                Rate your favorite tracks and browse detailed analysis of each song.
               </p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-primary-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">
                 3
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2">Otrzymuj rekomendacje</h3>
+              <h3 className="text-lg font-semibold text-white mb-2">Get Recommendations</h3>
               <p className="text-gray-400 text-sm">
-                Na podstawie Twoich recenzji otrzymujesz spersonalizowane propozycje nowych utworów.
+                Based on your reviews, receive personalized track recommendations.
               </p>
             </div>
           </div>
@@ -245,7 +245,7 @@ function Home({ onLogin }) {
 
         {/* Footer */}
         <footer className="text-center text-gray-500 text-sm py-8 mt-16 border-t border-gray-800">
-          <p>Wavee - Twój personalny przewodnik muzyczny 🎵</p>
+          <p>Wavee - Your personal music guide 🎵</p>
         </footer>
       </div>
     </div>

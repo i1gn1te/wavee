@@ -181,7 +181,7 @@ router.get('/me', (req, res) => {
   if (!req.session || !req.session.userId) {
     return res.status(401).json({ 
       success: false,
-      error: 'Nie zalogowany' 
+      error: 'Not logged in' 
     });
   }
   
@@ -191,7 +191,7 @@ router.get('/me', (req, res) => {
     req.session.destroy();
     return res.status(401).json({ 
       success: false,
-      error: 'Użytkownik nie istnieje' 
+      error: 'User not found' 
     });
   }
   
@@ -201,9 +201,123 @@ router.get('/me', (req, res) => {
       id: user.id,
       username: user.username,
       email: user.email,
-      display_name: user.display_name
+      display_name: user.display_name,
+      created_at: user.created_at
     }
   });
+});
+
+// Update profile
+router.put('/profile', (req, res) => {
+  if (!req.session || !req.session.userId) {
+    return res.status(401).json({ error: 'Not logged in' });
+  }
+
+  const { display_name, email } = req.body;
+  const userId = req.session.userId;
+
+  try {
+    // Check if email is already taken by another user
+    if (email) {
+      const existingEmail = userQueries.findByEmail(email);
+      if (existingEmail && existingEmail.id !== userId) {
+        return res.status(400).json({ error: 'Email already in use' });
+      }
+    }
+
+    userQueries.updateProfile(userId, { display_name, email });
+    
+    const updatedUser = userQueries.findById(userId);
+    res.json({
+      success: true,
+      message: 'Profile updated',
+      user: {
+        id: updatedUser.id,
+        username: updatedUser.username,
+        email: updatedUser.email,
+        display_name: updatedUser.display_name
+      }
+    });
+  } catch (error) {
+    console.error('Update profile error:', error);
+    res.status(500).json({ error: 'Failed to update profile' });
+  }
+});
+
+// Change password
+router.put('/password', async (req, res) => {
+  if (!req.session || !req.session.userId) {
+    return res.status(401).json({ error: 'Not logged in' });
+  }
+
+  const { current_password, new_password } = req.body;
+  const userId = req.session.userId;
+
+  if (!current_password || !new_password) {
+    return res.status(400).json({ error: 'Both passwords are required' });
+  }
+
+  if (new_password.length < 4) {
+    return res.status(400).json({ error: 'Password must be at least 4 characters' });
+  }
+
+  try {
+    const user = userQueries.findById(userId);
+    
+    // Verify current password
+    const isValid = await bcrypt.compare(current_password, user.password);
+    if (!isValid) {
+      return res.status(400).json({ error: 'Current password is incorrect' });
+    }
+
+    // Hash and save new password
+    const hashedPassword = await bcrypt.hash(new_password, 10);
+    userQueries.updatePassword(userId, hashedPassword);
+
+    res.json({ success: true, message: 'Password changed successfully' });
+  } catch (error) {
+    console.error('Change password error:', error);
+    res.status(500).json({ error: 'Failed to change password' });
+  }
+});
+
+// Delete account
+router.delete('/account', async (req, res) => {
+  if (!req.session || !req.session.userId) {
+    return res.status(401).json({ error: 'Not logged in' });
+  }
+
+  const { password } = req.body;
+  const userId = req.session.userId;
+
+  if (!password) {
+    return res.status(400).json({ error: 'Password is required' });
+  }
+
+  try {
+    const user = userQueries.findById(userId);
+    
+    // Verify password
+    const isValid = await bcrypt.compare(password, user.password);
+    if (!isValid) {
+      return res.status(400).json({ error: 'Incorrect password' });
+    }
+
+    // Delete user's reviews first
+    userQueries.deleteUserReviews(userId);
+    
+    // Delete user
+    userQueries.deleteUser(userId);
+
+    // Destroy session
+    req.session.destroy();
+    res.clearCookie('connect.sid');
+
+    res.json({ success: true, message: 'Account deleted' });
+  } catch (error) {
+    console.error('Delete account error:', error);
+    res.status(500).json({ error: 'Failed to delete account' });
+  }
 });
 
 module.exports = router;

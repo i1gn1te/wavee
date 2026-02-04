@@ -69,22 +69,22 @@ function Discover() {
           {/* Header */}
           <div>
             <h1 className="text-3xl font-bold text-white mb-2">Discover</h1>
-            <p className="text-gray-400">Ustaw preferencje i znajdź nowe utwory</p>
+            <p className="text-gray-400">Set preferences and find new tracks</p>
           </div>
           
           {/* Preferences Card */}
           <div className="bg-gray-900 rounded-xl p-6">
-            <h2 className="text-lg font-semibold text-white mb-4">🎛️ Preferencje</h2>
+            <h2 className="text-lg font-semibold text-white mb-4">🎛️ Preferences</h2>
             
             <div className="grid md:grid-cols-4 gap-4 mb-6">
               <SelectButton 
-                label="Energia"
+                label="Energy"
                 current={preferences.energy}
                 onChange={(v) => setPreferences({...preferences, energy: v})}
                 options={[
-                  {value: 'low', label: '😌 Niska'},
-                  {value: 'medium', label: '😊 Średnia'},
-                  {value: 'high', label: '🔥 Wysoka'}
+                  {value: 'low', label: '😌 Low'},
+                  {value: 'medium', label: '😊 Medium'},
+                  {value: 'high', label: '🔥 High'}
                 ]}
               />
               <SelectButton 
@@ -92,23 +92,23 @@ function Discover() {
                 current={preferences.tempo}
                 onChange={(v) => setPreferences({...preferences, tempo: v})}
                 options={[
-                  {value: 'slow', label: '🐢 Wolne'},
-                  {value: 'medium', label: '🚶 Średnie'},
-                  {value: 'fast', label: '🏃 Szybkie'}
+                  {value: 'slow', label: '🐢 Slow'},
+                  {value: 'medium', label: '🚶 Medium'},
+                  {value: 'fast', label: '🏃 Fast'}
                 ]}
               />
               <SelectButton 
-                label="Nastrój"
+                label="Mood"
                 current={preferences.mood}
                 onChange={(v) => setPreferences({...preferences, mood: v})}
                 options={[
-                  {value: 'sad', label: '😢 Smutny'},
-                  {value: 'neutral', label: '😐 Neutralny'},
-                  {value: 'happy', label: '😄 Wesoły'}
+                  {value: 'sad', label: '😢 Sad'},
+                  {value: 'neutral', label: '😐 Neutral'},
+                  {value: 'happy', label: '😄 Happy'}
                 ]}
               />
               <SelectButton 
-                label="Gatunek"
+                label="Genre"
                 current={preferences.genre}
                 onChange={(v) => setPreferences({...preferences, genre: v})}
                 options={[
@@ -131,10 +131,10 @@ function Discover() {
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
                   </svg>
-                  Szukam...
+                  Searching...
                 </>
               ) : (
-                <>🎲 Znajdź losowy utwór</>
+                <>🎲 Find Random Track</>
               )}
             </button>
           </div>
@@ -155,7 +155,7 @@ function Discover() {
                 
                 {/* Track Info */}
                 <div className="flex-1">
-                  <p className="text-sm text-primary-400 font-medium mb-2">UTWÓR</p>
+                  <p className="text-sm text-primary-400 font-medium mb-2">TRACK</p>
                   <h2 className="text-4xl font-bold text-white mb-2">{track.name}</h2>
                   <p className="text-xl text-gray-400 mb-1">{track.artist}</p>
                   <p className="text-gray-500 mb-4">{track.album}</p>
@@ -177,11 +177,11 @@ function Discover() {
                     </div>
                     <div className="bg-gray-800 rounded-lg p-4 text-center">
                       <p className="text-xl font-bold text-primary-400">{track.audio_features.key}</p>
-                      <p className="text-sm text-gray-400">Tonacja</p>
+                      <p className="text-sm text-gray-400">Key</p>
                     </div>
                     <div className="bg-gray-800 rounded-lg p-4">
                       <div className="flex justify-between text-sm mb-1">
-                        <span className="text-gray-400">Energia</span>
+                        <span className="text-gray-400">Energy</span>
                         <span className="text-white">{Math.round(track.audio_features.energy * 100)}%</span>
                       </div>
                       <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
@@ -193,7 +193,7 @@ function Discover() {
                     </div>
                     <div className="bg-gray-800 rounded-lg p-4">
                       <div className="flex justify-between text-sm mb-1">
-                        <span className="text-gray-400">Taneczność</span>
+                        <span className="text-gray-400">Danceability</span>
                         <span className="text-white">{Math.round(track.audio_features.danceability * 100)}%</span>
                       </div>
                       <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
@@ -209,11 +209,11 @@ function Discover() {
 
               {/* Review Form */}
               <div className="mt-8 pt-8 border-t border-gray-800">
-                <h3 className="text-lg font-semibold text-white mb-4">Napisz recenzję</h3>
+                <h3 className="text-lg font-semibold text-white mb-4">Write a Review</h3>
                 
                 {/* Stars */}
                 <div className="mb-4">
-                  <label className="block text-sm text-gray-400 mb-2">Twoja ocena</label>
+                  <label className="block text-sm text-gray-400 mb-2">Your Rating</label>
                   <div className="flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -238,11 +238,11 @@ function Discover() {
                 
                 {/* Comment */}
                 <div className="mb-4">
-                  <label className="block text-sm text-gray-400 mb-2">Twoja recenzja (opcjonalnie)</label>
+                  <label className="block text-sm text-gray-400 mb-2">Your Review (optional)</label>
                   <textarea
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
-                    placeholder="Co sądzisz o tym utworze?"
+                    placeholder="What do you think about this track?"
                     className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary-500 transition resize-none"
                     rows="3"
                   />
@@ -254,18 +254,18 @@ function Discover() {
                   disabled={rating === 0}
                   className="py-3 px-6 bg-primary-500 text-white rounded-lg font-medium hover:bg-primary-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Opublikuj recenzję
+                  Publish Review
                 </button>
                 
                 {/* Status Messages */}
                 {reviewStatus === 'success' && (
-                  <p className="text-green-500 mt-3">✓ Recenzja została zapisana!</p>
+                  <p className="text-green-500 mt-3">✓ Review saved successfully!</p>
                 )}
                 {reviewStatus === 'exists' && (
-                  <p className="text-yellow-500 mt-3">⚠️ Już oceniłeś ten utwór</p>
+                  <p className="text-yellow-500 mt-3">⚠️ You've already reviewed this track</p>
                 )}
                 {reviewStatus === 'error' && (
-                  <p className="text-red-500 mt-3">✗ Nie udało się zapisać recenzji</p>
+                  <p className="text-red-500 mt-3">✗ Failed to save review</p>
                 )}
               </div>
             </div>
@@ -275,8 +275,8 @@ function Discover() {
           {!track && !loading && (
             <div className="text-center py-12 bg-gray-900 rounded-xl">
               <span className="text-6xl mb-4 block">🎵</span>
-              <p className="text-gray-400 mb-2">Gotowy do odkrywania?</p>
-              <p className="text-sm text-gray-500">Ustaw preferencje i kliknij przycisk powyżej</p>
+              <p className="text-gray-400 mb-2">Ready to discover?</p>
+              <p className="text-sm text-gray-500">Set preferences and click the button above</p>
             </div>
           )}
         </div>
